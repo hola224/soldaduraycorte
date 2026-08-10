@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /gracias.php
+Disallow: /api/
+
+Sitemap: https://CAMBIAR-DOMINIO.cl/sitemap.xml

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="AndesQuad">
+  <rect width="48" height="48" rx="9" fill="#1B1E23"/>
+  <path d="M6 34 L16 20 L22 28 L30 14 L42 34 Z" fill="none" stroke="#FF6A13" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="6" y="38" width="36" height="3" rx="1.5" fill="#FF6A13"/>
+</svg>

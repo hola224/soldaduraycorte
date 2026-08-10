@@ -1,0 +1,40 @@
+/* ============================================================
+   CUSTOM — Ajustes específicos de ESTA landing (cuadrimotos).
+   Todo sale de tokens; si algo crece mucho aquí, va al sistema.
+   ============================================================ */
+
+/* Hero oscuro motorsport: grafito, con el naranja reservado a CTA y badge */
+.hero--dark { background: var(--c-primary); }
+.hero--dark h1 { color: var(--c-on-primary); }
+.hero--dark .lead { color: color-mix(in srgb, var(--c-on-primary) 75%, transparent); }
+.hero--dark .hero__bullets { color: color-mix(in srgb, var(--c-on-primary) 70%, transparent); }
+.hero--dark .btn--ghost {
+  color: var(--c-on-primary);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c-on-primary) 55%, transparent);
+}
+
+/* Titulares display en mayúsculas: carácter motorsport sin tocar la escala */
+.hero h1, .section__head h2, .cta-final h2 { text-transform: uppercase; letter-spacing: .015em; }
+
+/* Catálogo de modelos */
+.model img { border-radius: var(--radius-sm); }
+.model__tag {
+  justify-self: start; font-size: var(--fs-400); font-weight: 700;
+  padding: var(--sp-1) var(--sp-3); border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--c-success) 12%, transparent); color: var(--c-success);
+}
+.model__tag--encargo { background: var(--c-surface); color: var(--c-text-soft); }
+.model__specs { display: grid; gap: var(--sp-1); font-size: var(--fs-400); color: var(--c-text-soft); }
+.model__pago { font-size: var(--fs-400); color: var(--c-text-soft); }
+.model .btn { justify-self: stretch; }
+.model__note { margin: var(--sp-6) auto 0; text-align: center; font-size: var(--fs-400); color: var(--c-text-soft); }
+
+/* Pasos del proceso de importación */
+.step__num {
+  font-family: var(--font-display); font-size: var(--fs-800); font-weight: 800;
+  line-height: 1; color: color-mix(in srgb, var(--c-primary) 30%, transparent);
+}
+.whybox { margin: var(--sp-7) auto 0; max-width: var(--container-narrow); text-align: center; justify-items: center; }
+
+/* Lista de la oferta alineada a la izquierda (reemplaza el estilo inline de la plantilla) */
+.offer-list { --stack-gap: var(--sp-2); text-align: left; }

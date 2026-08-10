@@ -1,0 +1,61 @@
+/* ============================================================
+   TOKENS — Única fuente de verdad del diseño.
+   Regla de oro: NINGÚN componente usa valores mágicos (px sueltos).
+   Todo espaciado, color, tamaño y radio sale de estas variables.
+   La paleta por nicho se sobreescribe desde config.php (ver head.php).
+   ============================================================ */
+:root {
+  /* ---- Paleta (roles, no colores). Se sobreescribe por landing ---- */
+  --c-primary: #0f4c81;        /* color de marca: headers, énfasis */
+  --c-primary-dark: #0b3a63;   /* hover / contraste sobre primary */
+  --c-accent: #f5a623;         /* CTA. Debe contrastar con primary */
+  --c-accent-dark: #d68f14;    /* hover del CTA */
+  --c-bg: #ffffff;             /* fondo base */
+  --c-surface: #f4f7fa;        /* fondo de secciones alternas / cards */
+  --c-text: #1c2733;           /* texto principal (contraste AA sobre bg) */
+  --c-text-soft: #52616e;      /* texto secundario */
+  --c-on-primary: #ffffff;     /* texto sobre primary */
+  --c-on-accent: #1c2733;      /* texto sobre accent (verificar contraste) */
+  --c-border: #dde5ec;
+  --c-success: #1e8e5a;
+  --c-error: #c0392b;
+  --c-whatsapp: #25d366;
+
+  /* ---- Tipografía fluida (clamp: crece con el viewport, sin saltos) ---- */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-sans); /* cambiar si el nicho pide serif */
+  --fs-900: clamp(2rem, 1.2rem + 3.5vw, 3.25rem);   /* H1 hero */
+  --fs-800: clamp(1.6rem, 1.1rem + 2.2vw, 2.4rem);  /* H2 sección */
+  --fs-700: clamp(1.25rem, 1.05rem + 1vw, 1.6rem);  /* H3 card */
+  --fs-600: clamp(1.1rem, 1rem + .5vw, 1.25rem);    /* lead / subtítulo */
+  --fs-500: 1rem;                                    /* cuerpo */
+  --fs-400: .875rem;                                 /* small / legal */
+  --lh-tight: 1.15;
+  --lh-body: 1.6;
+
+  /* ---- Escala de espaciado (base 4px). Prohibido inventar valores ---- */
+  --sp-1: .25rem;  --sp-2: .5rem;   --sp-3: .75rem;  --sp-4: 1rem;
+  --sp-5: 1.5rem;  --sp-6: 2rem;    --sp-7: 3rem;    --sp-8: 4rem;
+  --sp-9: 6rem;
+
+  /* ---- Ritmo vertical de secciones: TODAS iguales, aquí se resuelve
+     el problema de secciones con alturas y márgenes distintos ---- */
+  --section-py: clamp(3rem, 2rem + 4vw, 5.5rem);  /* padding vertical único */
+  --stack-gap: var(--sp-5);                        /* gap interno estándar */
+  --container-max: 72rem;    /* 1152px */
+  --container-narrow: 46rem; /* textos largos: mejora lectura */
+  --container-px: clamp(1rem, 4vw, 2rem);
+
+  /* ---- Superficies ---- */
+  --radius-sm: .5rem;
+  --radius-md: .75rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 3px rgb(16 32 48 / .08);
+  --shadow-md: 0 6px 24px rgb(16 32 48 / .10);
+  --shadow-lg: 0 16px 48px rgb(16 32 48 / .14);
+
+  /* ---- Interacción ---- */
+  --tap-min: 48px;            /* objetivo táctil mínimo (WCAG / thumb) */
+  --transition: .2s ease;
+}
