@@ -5,6 +5,16 @@
 (function () {
   'use strict';
 
+  /* Header superpuesto al hero: gana fondo al hacer scroll */
+  var header = document.querySelector('.site-header');
+  if (header) {
+    var onScroll = function () {
+      header.classList.toggle('is-scrolled', window.scrollY > 24);
+    };
+    document.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
   function track(name, params) {
     if (window.gtag) gtag('event', name, params || {});
     if (window.fbq) {

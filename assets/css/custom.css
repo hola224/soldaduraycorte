@@ -16,6 +16,33 @@
 .hero h1, .section__head h2, .cta-final h2 { font-weight: 800; }
 .badge { transform: skewX(-6deg); }
 
+/* ---------- Header transparente integrado al hero ---------- */
+:root { --header-h: 64px; }
+@media (min-width: 900px) { :root { --header-h: 76px; } }
+
+/* Solo en páginas con hero oscuro (la landing); blog y gracias conservan el header claro */
+body:has(.hero--dark) .site-header {
+  position: fixed;
+  background: transparent;
+  backdrop-filter: none;
+  border-bottom: 1px solid transparent;
+  transition: background var(--transition), border-color var(--transition);
+}
+body:has(.hero--dark) .site-header .container { min-height: var(--header-h); }
+body:has(.hero--dark) .brand { color: var(--c-on-primary); }
+body:has(.hero--dark) .site-header.is-scrolled {
+  background: color-mix(in srgb, var(--c-primary-dark) 90%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom-color: color-mix(in srgb, var(--c-on-primary) 12%, transparent);
+}
+
+/* Marca en clave motorsport; el cuadro del logo se funde con el grafito y queda solo la montaña */
+.brand { font-family: var(--font-display); text-transform: uppercase; letter-spacing: .05em; }
+.brand img { height: 34px; }
+
+/* Las anclas no deben quedar tapadas por el header fijo */
+[id] { scroll-margin-top: calc(var(--header-h) + var(--sp-4)); }
+
 /* Iconos de cards como códigos técnicos, no emojis */
 .card__icon {
   width: auto; height: auto; background: transparent;
@@ -23,8 +50,13 @@
   font-weight: 800; letter-spacing: .04em; color: var(--c-primary);
 }
 
-/* Hero oscuro motorsport: grafito, con el naranja reservado a CTA y badge */
-.hero--dark { background: var(--c-primary); border-bottom: var(--sp-1) solid var(--c-accent); }
+/* Hero oscuro motorsport: grafito, con el naranja reservado a CTA y badge.
+   El padding-top extra compensa el header fijo superpuesto. */
+.hero--dark {
+  background: var(--c-primary);
+  border-bottom: var(--sp-1) solid var(--c-accent);
+  padding-top: calc(var(--section-py) + var(--header-h));
+}
 .hero--dark .hero__media img {
   border-radius: 0; box-shadow: none;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--sp-7)), calc(100% - var(--sp-7)) 100%, 0 100%);
@@ -68,9 +100,43 @@
 .section--primary .offer-box h3 { color: var(--c-text); }
 .section--primary .offer-box small { color: var(--c-text-soft); }
 
-/* Header en móvil: etiqueta corta para que marca + CTA quepan en 360px */
-.site-header .label-long { display: none; }
+/* CTA del header: placa inclinada como los badges (el texto se endereza adentro).
+   Etiqueta corta en móvil para que marca + CTA quepan en 360px. */
+.site-header .btn { transform: skewX(-8deg); }
+.site-header .btn:hover { transform: skewX(-8deg) translateY(-2px); }
+.site-header .btn span { display: inline-block; transform: skewX(8deg); }
+.site-header .btn .label-long { display: none; }
 @media (min-width: 640px) {
-  .site-header .label-short { display: none; }
-  .site-header .label-long { display: inline; }
+  .site-header .btn .label-short { display: none; }
+  .site-header .btn .label-long { display: inline-block; }
+}
+
+/* ---------- Diferenciadores (#beneficios): compactos + slider en móvil ---------- */
+#beneficios { padding-block: calc(var(--section-py) * .7); }
+#beneficios .section__head { margin-bottom: var(--sp-6); }
+#beneficios .card { border-top: 3px solid var(--c-primary); }
+
+/* Slider con scroll-snap (sin JS): la siguiente tarjeta asoma como pista de swipe */
+.slider {
+  display: grid; grid-auto-flow: column;
+  grid-auto-columns: min(80%, 19rem);
+  gap: var(--sp-4);
+  margin-inline: calc(-1 * var(--container-px));
+  padding-inline: var(--container-px);
+  padding-bottom: var(--sp-3);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--container-px);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.slider::-webkit-scrollbar { display: none; }
+.slider > * { scroll-snap-align: start; }
+@media (min-width: 900px) {
+  .slider {
+    grid-auto-flow: row; grid-auto-columns: auto;
+    grid-template-columns: repeat(3, 1fr);
+    margin-inline: 0; padding-inline: 0; padding-bottom: 0;
+    overflow: visible;
+  }
 }
