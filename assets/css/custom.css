@@ -38,3 +38,10 @@
 
 /* Lista de la oferta alineada a la izquierda (reemplaza el estilo inline de la plantilla) */
 .offer-list { --stack-gap: var(--sp-2); text-align: left; }
+
+/* Header en móvil: etiqueta corta para que marca + CTA quepan en 360px */
+.site-header .label-long { display: none; }
+@media (min-width: 640px) {
+  .site-header .label-short { display: none; }
+  .site-header .label-long { display: inline; }
+}

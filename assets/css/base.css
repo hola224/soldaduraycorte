@@ -90,6 +90,9 @@ ul[class], ol[class] { list-style: none; }
 }
 .brand { display: flex; align-items: center; gap: var(--sp-3); font-weight: 800; font-size: var(--fs-600); color: var(--c-primary); text-decoration: none; }
 .brand img { height: 40px; width: auto; }
+/* El CTA del header nunca debe desbordar 360px: compacto en móvil, normal desde sm */
+.site-header .btn { padding-inline: var(--sp-4); white-space: nowrap; }
+@media (min-width: 640px) { .site-header .btn { padding-inline: var(--sp-6); } }
 
 /* ---------- Hero ---------- */
 .hero { padding-block: var(--section-py); }
