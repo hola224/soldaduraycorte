@@ -1,4 +1,4 @@
-<section class="section section--surface" id="oferta">
+<section class="section section--primary" id="oferta">
   <div class="container container--narrow">
     <div class="section__head">
       <span class="kicker">Reserva del contenedor</span>

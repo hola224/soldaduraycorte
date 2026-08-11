@@ -3,8 +3,32 @@
    Todo sale de tokens; si algo crece mucho aquí, va al sistema.
    ============================================================ */
 
+/* Geometría angular motorsport: esta landing anula los radios suaves del sistema.
+   (KTM-like: nada de píldoras ni esquinas amables — todo recto y técnico.) */
+:root {
+  --radius-sm: .125rem;
+  --radius-md: .25rem;
+  --radius-lg: .375rem;
+  --radius-pill: .25rem;
+}
+
+/* Titulares con más peso y badges inclinados (placa de competición) */
+.hero h1, .section__head h2, .cta-final h2 { font-weight: 800; }
+.badge { transform: skewX(-6deg); }
+
+/* Iconos de cards como códigos técnicos, no emojis */
+.card__icon {
+  width: auto; height: auto; background: transparent;
+  font-family: var(--font-display); font-size: var(--fs-700);
+  font-weight: 800; letter-spacing: .04em; color: var(--c-primary);
+}
+
 /* Hero oscuro motorsport: grafito, con el naranja reservado a CTA y badge */
-.hero--dark { background: var(--c-primary); }
+.hero--dark { background: var(--c-primary); border-bottom: var(--sp-1) solid var(--c-accent); }
+.hero--dark .hero__media img {
+  border-radius: 0; box-shadow: none;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--sp-7)), calc(100% - var(--sp-7)) 100%, 0 100%);
+}
 .hero--dark h1 { color: var(--c-on-primary); }
 .hero--dark .lead { color: color-mix(in srgb, var(--c-on-primary) 75%, transparent); }
 .hero--dark .hero__bullets { color: color-mix(in srgb, var(--c-on-primary) 70%, transparent); }
@@ -38,6 +62,11 @@
 
 /* Lista de la oferta alineada a la izquierda (reemplaza el estilo inline de la plantilla) */
 .offer-list { --stack-gap: var(--sp-2); text-align: left; }
+
+/* La caja blanca de la oferta recupera sus textos oscuros dentro de la sección oscura */
+.section--primary .offer-box { color: var(--c-text); }
+.section--primary .offer-box h3 { color: var(--c-text); }
+.section--primary .offer-box small { color: var(--c-text-soft); }
 
 /* Header en móvil: etiqueta corta para que marca + CTA quepan en 360px */
 .site-header .label-long { display: none; }

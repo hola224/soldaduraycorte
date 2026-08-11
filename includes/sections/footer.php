@@ -1,7 +1,7 @@
 <footer class="site-footer">
   <div class="container">
     <div>
-      <strong><?= htmlspecialchars($cfg['site']['name']) ?></strong><br>
+      <strong><?= htmlspecialchars($cfg['site']['name']) ?></strong> — Lista para el barro.<br>
       <?= htmlspecialchars($cfg['business']['address']) ?> · <?= htmlspecialchars($cfg['business']['phone']) ?>
     </div>
     <div>© <?= date('Y') ?> <?= htmlspecialchars($cfg['site']['name']) ?>. Todos los derechos reservados.</div>
