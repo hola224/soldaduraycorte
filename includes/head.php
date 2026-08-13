@@ -11,7 +11,7 @@ $_og    = $pageOgImage ?? $s['og_image'];
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= htmlspecialchars($_title) ?></title>
 <meta name="description" content="<?= htmlspecialchars($_desc) ?>">
-<?php if (!empty($pageNoindex)): ?><meta name="robots" content="noindex"><?php endif; ?>
+<?php if (!empty($pageNoindex) || !empty($s['noindex'])): ?><meta name="robots" content="noindex, nofollow"><?php endif; ?>
 <link rel="canonical" href="<?= htmlspecialchars($canonical) ?>">
 <link rel="icon" href="<?= $s['favicon'] ?>">
 

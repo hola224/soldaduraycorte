@@ -1,6 +1,13 @@
+# VISTA PREVIA — subdominio de staging, no debe indexarse.
+# Al pasar al dominio definitivo: reemplazar por el bloque comentado de abajo
+# y poner 'noindex' => false en config.php.
 User-agent: *
-Allow: /
-Disallow: /gracias.php
-Disallow: /api/
+Disallow: /
 
-Sitemap: https://CAMBIAR-DOMINIO.cl/sitemap.xml
+# --- Producción (descomentar al lanzar) ---
+# User-agent: *
+# Allow: /
+# Disallow: /gracias.php
+# Disallow: /api/
+#
+# Sitemap: https://CAMBIAR-DOMINIO.cl/sitemap.xml

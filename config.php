@@ -12,7 +12,10 @@ return [
   /* ---------- Identidad ---------- */
   'site' => [
     'name'        => 'AndesQuad',                     // PROPUESTA — confirmar nombre de marca
-    'url'         => 'https://andesquad.cl',          // PENDIENTE — dominio por confirmar
+    'url'         => 'https://cuadrimotos.soldaduraycorte.cl', // PREVIEW — mover al dominio definitivo al lanzar
+    /* Vista previa: emite <meta name="robots" content="noindex"> en TODAS las páginas.
+       Poner en false SOLO cuando el sitio esté en su dominio final y con datos reales. */
+    'noindex'     => true,
     'title'       => 'Cuadrimotos 4x4 importación directa desde China | AndesQuad',
     'description' => 'Compra tu cuadrimoto 4x4 hasta 40% más barata con importación directa de fábrica. Garantía de motor, repuestos y factura en Chile. Cotiza por WhatsApp.',
     'lang'        => 'es',
@@ -52,7 +55,7 @@ return [
   /* ---------- Captura de leads ---------- */
   'leads' => [
     'mail_to'      => 'hola@esteticalumiere.cl',      // PENDIENTE — correo de ventas definitivo
-    'mail_from'    => 'no-reply@andesquad.cl',        // PENDIENTE — depende del dominio final
+    'mail_from'    => 'no-reply@soldaduraycorte.cl',  // PENDIENTE — debe ser del dominio que envía, o cae en spam
     'mail_subject' => 'Nuevo lead — Cuadrimotos AndesQuad',
     'webhook_url'  => '',
     'whatsapp'     => '56900000000',                  // PENDIENTE — número real de ventas
